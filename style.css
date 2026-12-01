@@ -248,3 +248,123 @@ footer {
   display: block !important;
   width: 100%;
 }
+
+/* SongBook Mobile Premium */
+
+@media (max-width: 700px) {
+  .container {
+    width: 94%;
+  }
+
+  .header {
+    min-height: 64px;
+    height: auto;
+    padding: 12px 4%;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .tagline {
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .welcome {
+    padding: 32px 0 18px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 9vw, 46px);
+    letter-spacing: -1.5px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .toolbar {
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  .workspace {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .sidebar,
+  .song-view {
+    padding: 16px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  .sidebar h2 {
+    font-size: 18px;
+  }
+
+  .song-list {
+    gap: 8px;
+  }
+
+  .song-item {
+    min-height: 58px;
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .song-title {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.25;
+  }
+
+  .song-meta {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .song-text {
+    font-size: 16px;
+    overflow-x: auto;
+  }
+
+  .song-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .song-actions button {
+    flex: 1;
+    min-height: 46px;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  footer {
+    padding: 28px 10px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .song-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tagline {
+    max-width: 130px;
+  }
+}
