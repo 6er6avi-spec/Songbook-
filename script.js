@@ -2,15 +2,70 @@ let songs = [];
 let selectedSong = null;
 let transpose = 0;
 
+let favorites = new Set(
+  JSON.parse(localStorage.getItem("songbook-favorites") || "[]")
+);
+
+let showFavorites = false;
+
 const list = document.getElementById("song-list");
 const view = document.getElementById("song-view");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
 
+// Режим поиска
+const searchMode = document.createElement("select");
+searchMode.id = "search-mode";
+searchMode.className = "search-mode";
+searchMode.innerHTML = `
+  <option value="artist">По автору</option>
+  <option value="title">По названию</option>
+  <option value="key">По тональности</option>
+`;
+search.parentElement.insertBefore(searchMode, search);
+
+// Кнопка фильтра избранного
+const favoritesFilter = document.createElement("button");
+favoritesFilter.id = "favorites-filter";
+favoritesFilter.type = "button";
+favoritesFilter.textContent = "☆ Избранное";
+favoritesFilter.className = "favorites-filter";
+category.insertAdjacentElement("afterend", favoritesFilter);
+
+favoritesFilter.addEventListener("click", () => {
+  showFavorites = !showFavorites;
+  favoritesFilter.classList.toggle("active", showFavorites);
+  favoritesFilter.textContent = showFavorites
+    ? "★ Избранное"
+    : "☆ Избранное";
+  renderList();
+});
+
+function saveFavorites() {
+  localStorage.setItem(
+    "songbook-favorites",
+    JSON.stringify([...favorites])
+  );
+}
+
+function toggleFavorite(id) {
+  if (favorites.has(id)) {
+    favorites.delete(id);
+  } else {
+    favorites.add(id);
+  }
+
+  saveFavorites();
+  renderList();
+
+  if (selectedSong) renderSong();
+}
+
 async function loadSongs() {
   try {
     const response = await fetch("data/songs.json");
     if (!response.ok) throw new Error("Catalog loading failed");
+
     songs = await response.json();
     renderList();
   } catch (error) {
@@ -19,26 +74,44 @@ async function loadSongs() {
 }
 
 function renderList() {
-  const query = search.value.toLowerCase().trim();
+  const query = search.value.trim().toLowerCase();
+  const mode = searchMode.value;
   const filter = category.value;
 
   const filtered = songs.filter(song => {
-    const matchesText =
-      song.title.toLowerCase().includes(query) ||
-      song.artist.toLowerCase().includes(query);
+    let matchesText = true;
 
-    return matchesText &&
-      (filter === "all" || song.category === filter);
+    if (query) {
+      if (mode === "artist") {
+        matchesText = song.artist.toLowerCase().includes(query);
+      } else if (mode === "title") {
+        matchesText = song.title.toLowerCase().includes(query);
+      } else if (mode === "key") {
+        matchesText = song.key.toLowerCase() === query;
+      }
+    }
+
+    const matchesCategory =
+      filter === "all" || song.category === filter;
+    const matchesFavorites =
+      !showFavorites || favorites.has(song.id);
+
+    return matchesText && matchesCategory && matchesFavorites;
   });
 
   list.innerHTML = "";
 
   if (!filtered.length) {
-    list.textContent = "Песни не найдены";
+    list.textContent = showFavorites
+      ? "В избранном пока нет подходящих песен"
+      : "Песни не найдены";
     return;
   }
 
   filtered.forEach(song => {
+    const row = document.createElement("div");
+    row.className = "song-list-row";
+
     const button = document.createElement("button");
     button.className = "song-item" +
       (selectedSong?.id === song.id ? " active" : "");
@@ -50,6 +123,7 @@ function renderList() {
     artist.textContent = song.artist;
 
     button.append(title, artist);
+
     button.addEventListener("click", () => {
       selectedSong = song;
       transpose = 0;
@@ -57,7 +131,23 @@ function renderList() {
       renderSong();
     });
 
-    list.appendChild(button);
+    const star = document.createElement("button");
+    star.type = "button";
+    star.className = "favorite-star";
+    star.textContent = favorites.has(song.id) ? "★" : "☆";
+    star.setAttribute(
+      "aria-label",
+      favorites.has(song.id)
+        ? "Убрать из избранного"
+        : "Добавить в избранное"
+    );
+
+    star.addEventListener("click", () => {
+      toggleFavorite(song.id);
+    });
+
+    row.append(button, star);
+    list.appendChild(row);
   });
 }
 
@@ -147,6 +237,7 @@ function formatLyrics(lyrics) {
     return `<div class="lyric-line">${html}</div>`;
   }).join("");
 }
+
 function renderSong() {
   if (!selectedSong) return;
 
@@ -156,6 +247,8 @@ function renderSong() {
     changeChord(selectedSong.key, transpose)
   );
 
+  const isFavorite = favorites.has(selectedSong.id);
+
   view.innerHTML = `
     <h2 class="song-title">${title}</h2>
     <p class="song-meta">${artist} · Тональность: ${key}</p>
@@ -164,6 +257,9 @@ function renderSong() {
       <button id="down">− Тон</button>
       <button id="up">+ Тон</button>
       <button id="reset">Сбросить</button>
+      <button id="favorite-toggle" class="song-favorite">
+        ${isFavorite ? "★ В избранном" : "☆ В избранное"}
+      </button>
     </div>
 
     <div class="song-text">
@@ -185,9 +281,14 @@ function renderSong() {
     transpose = 0;
     renderSong();
   };
+
+  document.getElementById("favorite-toggle").onclick = () => {
+    toggleFavorite(selectedSong.id);
+  };
 }
 
 search.addEventListener("input", renderList);
+searchMode.addEventListener("change", renderList);
 category.addEventListener("change", renderList);
 
 loadSongs();
