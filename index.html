@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>SongBook — песни и аккорды</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">Song<span>Book</span></a>
+    <span class="tagline">Твой музыкальный сборник</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">МУЗЫКА ВСЕГДА ПОД РУКОЙ</p>
+        <h1>Твой SongBook.</h1>
+        <p class="subtitle">Любимые песни, аккорды и вдохновение в одном месте.</p>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Найти песню или исполнителя...">
+      <select id="category">
+        <option value="all">Все песни</option>
+        <option value="worship">Христианские</option>
+        <option value="popular">Популярные</option>
+      </select>
+    </section>
+
+    <section class="workspace">
+      <aside class="sidebar">
+        <h2>Библиотека</h2>
+        <div id="song-list" class="song-list"></div>
+      </aside>
+
+      <article id="song-view" class="song-view">
+        <div class="empty-state">
+          <div class="music-icon">♫</div>
+          <h2>Выбери свою песню</h2>
+          <p>Выбери композицию из библиотеки, чтобы увидеть текст и аккорды.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>SONGBOOK © 2026 · ТВОЯ МУЗЫКА</footer>
+  <script src="script.js"></script>
+</body>
+</html>
