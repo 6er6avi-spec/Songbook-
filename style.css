@@ -185,3 +185,66 @@ footer {
   }
   .song-view { padding: 17px; }
 }
+
+
+/* SongBook: chords strictly above lyrics */
+
+.song-text {
+  white-space: normal;
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+
+.song-text .lyric-line {
+  display: block;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.song-text .chord-unit {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: top;
+  align-items: flex-start;
+  white-space: pre-wrap;
+}
+
+.song-text .chord,
+.song-text .chord-placeholder {
+  display: block;
+  height: 22px;
+  min-height: 22px;
+  line-height: 22px;
+}
+
+.song-text .chord {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.song-text .lyric-words {
+  display: block;
+  line-height: 1.5;
+}
+
+/* Final chord positioning fix */
+.song-text .lyric-line {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.song-text .chord-unit {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start;
+  vertical-align: top;
+}
+
+.song-text .chord,
+.song-text .chord-placeholder,
+.song-text .lyric-words {
+  display: block !important;
+  width: 100%;
+}

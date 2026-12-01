@@ -10,11 +10,11 @@ const category = document.getElementById("category");
 async function loadSongs() {
   try {
     const response = await fetch("data/songs.json");
-    if (!response.ok) throw new Error("Не удалось загрузить песни");
+    if (!response.ok) throw new Error("Catalog loading failed");
     songs = await response.json();
     renderList();
   } catch (error) {
-    list.textContent = "Ошибка загрузки каталога. Запусти сайт через локальный сервер.";
+    list.textContent = "Ошибка загрузки каталога песен.";
   }
 }
 
@@ -27,10 +27,8 @@ function renderList() {
       song.title.toLowerCase().includes(query) ||
       song.artist.toLowerCase().includes(query);
 
-    const matchesCategory =
-      filter === "all" || song.category === filter;
-
-    return matchesText && matchesCategory;
+    return matchesText &&
+      (filter === "all" || song.category === filter);
   });
 
   list.innerHTML = "";
@@ -63,35 +61,114 @@ function renderList() {
   });
 }
 
-const notes = ["C", "C#", "D", "D#", "E", "F",
-  "F#", "G", "G#", "A", "A#", "B"];
+const notes = [
+  "C", "C#", "D", "D#", "E", "F",
+  "F#", "G", "G#", "A", "A#", "B"
+];
+
+const flatToSharp = {
+  Db: "C#", Eb: "D#", Gb: "F#",
+  Ab: "G#", Bb: "A#"
+};
 
 function changeChord(chord, amount) {
-  return chord.replace(/[A-G]#?b?/, note => {
-    const index = notes.indexOf(note);
-    if (index < 0) return note;
-    return notes[(index + amount + 12) % 12];
-  });
+  const match = chord.match(/^([A-G](?:#|b)?)(.*)$/);
+  if (!match) return chord;
+
+  let root = flatToSharp[match[1]] || match[1];
+  const suffix = match[2];
+  const index = notes.indexOf(root);
+
+  if (index < 0) return chord;
+
+  const newRoot = notes[(index + amount % 12 + 12) % 12];
+  return newRoot + suffix;
 }
 
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function formatLyrics(lyrics) {
+  const chordPattern =
+    /\[([A-G](?:#|b)?(?:maj7|m7|m|7|sus2|sus4|add9|dim|aug)?)\]/g;
+
+  return lyrics.split("\n").map(line => {
+    if (!line.trim()) {
+      return '<div class="lyric-line lyric-empty">&nbsp;</div>';
+    }
+
+    const matches = [...line.matchAll(chordPattern)];
+    let html = "";
+    let lastIndex = 0;
+
+    matches.forEach((match, i) => {
+      const before = line.slice(lastIndex, match.index);
+
+      if (before) {
+        html += `
+          <span class="chord-unit">
+            <span class="chord-placeholder"></span>
+            <span class="lyric-words">${escapeHTML(before)}</span>
+          </span>`;
+      }
+
+      const textStart = match.index + match[0].length;
+      const nextStart = matches[i + 1]
+        ? matches[i + 1].index
+        : line.length;
+
+      const words = line.slice(textStart, nextStart);
+      const chord = changeChord(match[1], transpose);
+
+      html += `
+        <span class="chord-unit">
+          <span class="chord">${escapeHTML(chord)}</span>
+          <span class="lyric-words">${escapeHTML(words)}</span>
+        </span>`;
+
+      lastIndex = nextStart;
+    });
+
+    if (lastIndex < line.length) {
+      html += `
+        <span class="chord-unit">
+          <span class="chord-placeholder"></span>
+          <span class="lyric-words">${escapeHTML(line.slice(lastIndex))}</span>
+        </span>`;
+    }
+
+    return `<div class="lyric-line">${html}</div>`;
+  }).join("");
+}
 function renderSong() {
   if (!selectedSong) return;
 
-  const lyrics = selectedSong.lyrics.replace(
-    /\[([A-G][#b]?m?(?:7|maj7|sus4|sus2|add9)?)\]/g,
-    (_, chord) =>
-      `<span class="chord">${changeChord(chord, transpose)}</span>`
+  const title = escapeHTML(selectedSong.title);
+  const artist = escapeHTML(selectedSong.artist);
+  const key = escapeHTML(
+    changeChord(selectedSong.key, transpose)
   );
 
   view.innerHTML = `
-    <h2 class="song-title">${selectedSong.title}</h2>
-    <p class="song-meta">${selectedSong.artist} · Тональность: ${changeChord(selectedSong.key, transpose)}</p>
+    <h2 class="song-title">${title}</h2>
+    <p class="song-meta">${artist} · Тональность: ${key}</p>
+
     <div class="song-actions">
       <button id="down">− Тон</button>
       <button id="up">+ Тон</button>
       <button id="reset">Сбросить</button>
     </div>
-    <div class="song-text">${lyrics}</div>
+
+    <div class="song-text">
+      ${formatLyrics(selectedSong.lyrics)}
+    </div>
   `;
 
   document.getElementById("down").onclick = () => {
