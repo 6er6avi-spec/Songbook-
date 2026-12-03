@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Amazing Grace",
+    "artist": "Traditional",
+    "category": "worship",
+    "key": "G",
+    "lyrics": "[G]Amazing grace, how [C]sweet the [G]sound\nThat saved a [D]wretch like [G]me\n\n[G]I once was lost, but [C]now am [G]found\nWas blind, but [D]now I [G]see"
+  },
+  {
+    "id": 2,
+    "title": "Hallelujah",
+    "artist": "Leonard Cohen",
+    "category": "popular",
+    "key": "C",
+    "lyrics": "[C]Hallelujah, [Am]Hallelujah\n[F]Hallelujah, [G]Hallelujah"
+  },
+  {
+    "id": 3,
+    "title": "How Great Is Our God",
+    "artist": "Chris Tomlin",
+    "category": "worship",
+    "key": "G",
+    "lyrics": "[G]The splendor of a [Em]King\n[C]Clothed in majesty [D]\n\n[G]Let all the earth [Em]rejoice\n[C]All the earth [D]rejoice"
+  }
+]

@@ -252,7 +252,15 @@ function renderSong() {
   view.innerHTML = `
     <h2 class="song-title">${title}</h2>
     <p class="song-meta">${artist} · Тональность: ${key}</p>
-
+${selectedSong.sourceUrl ? `
+  <p class="song-source">
+    <a href="${escapeHTML(selectedSong.sourceUrl)}"
+       target="_blank"
+       rel="noopener noreferrer">
+      Открыть на HolyChords ↗
+    </a>
+  </p>
+` : ""}0
     <div class="song-actions">
       <button id="down">− Тон</button>
       <button id="up">+ Тон</button>
