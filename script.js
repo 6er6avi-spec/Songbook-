@@ -260,7 +260,7 @@ ${selectedSong.sourceUrl ? `
       Открыть на HolyChords ↗
     </a>
   </p>
-` : ""}0
+` : ""}
     <div class="song-actions">
       <button id="down">− Тон</button>
       <button id="up">+ Тон</button>
