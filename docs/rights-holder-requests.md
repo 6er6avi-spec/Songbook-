@@ -13,7 +13,7 @@ SongBook — независимое веб-приложение для музы�
 
 В этом запросе мы **не предполагаем**, что обычная церковная лицензия, разрешение на исполнение/проекцию, покупка нот или доступ к SongSelect покрывают эти функции. Мы просим отдельно подтвердить допустимость именно такого использования и сообщить цену/условия, если требуется отдельная лицензия.
 
-Перед отправкой владелец проекта должен заполнить контактное имя, юридическое лицо/статус (если есть), URL приложения, примерное число пользователей и ответить, будут ли приложение и доступ бесплатными или платными. Не заявлять некоммерческий статус, закрытость приложения или отсутствие дохода, если это не подтверждено.
+Для текущего запроса указаны подтверждённые параметры проекта: URL приложения — https://6er6avi-spec.github.io/Songbook-/; ожидаемое число пользователей на старте — до 10; доступ — бесплатный. Не заявлять некоммерческий статус, закрытость приложения или отсутствие дохода, если это отдельно не подтверждено.
 
 ## 2. English — general permission request
 
@@ -40,7 +40,7 @@ We are seeking **separate written permission or a suitable license** to:
 4. Make technical formatting changes required for responsive web/mobile display, without changing the meaning of the lyrics.
 5. [OPTIONAL — ONLY IF PLANNED] Allow users to print, export or download the material.
 
-The app is intended for worship-team preparation and repertoire management. The expected number of users is [NUMBER / ESTIMATE]. Access will be [FREE / PAID / OTHER — DESCRIBE ACCURATELY]. The application URL is [URL].
+The app is intended for worship-team preparation and repertoire management. The expected number of users is up to 10 users at launch. Access will be free of charge. The application URL is https://6er6avi-spec.github.io/Songbook-/.
 
 Could you please confirm:
 
@@ -61,7 +61,7 @@ Kind regards,
 [ROLE / PROJECT]  
 [EMAIL]  
 [COUNTRY]  
-[APPLICATION URL]
+https://6er6avi-spec.github.io/Songbook-/
 
 ## 3. Русский — запрос автору или правообладателю перевода
 
@@ -106,7 +106,7 @@ Kind regards,
 [РОЛЬ / ПРОЕКТ]  
 [EMAIL]  
 [СТРАНА]  
-[ССЫЛКА НА ПРИЛОЖЕНИЕ]
+https://6er6avi-spec.github.io/Songbook-/
 
 ## 4. Проверенные официальные каналы связи
 
