@@ -138,3 +138,44 @@
 - Creative Commons — виды лицензий и условия повторного использования: https://creativecommons.org/share-your-work/use-remix/cc-licenses/
 - Creative Commons FAQ — ограничения NC, ND, SA и требования атрибуции: https://creativecommons.org/faq/
 - HolyChords — использовать только для поиска и сверки метаданных; наличие страницы не является разрешением на копирование текста и аккордов.
+
+
+## SB-08 research update — songs 1–10 (22 December 2026)
+
+This section records a first web review of public publisher/catalog information. It does **not** grant permission to reproduce any work in SongBook. A publisher credit or a church-use license is not equivalent to a license for an independent app database.
+
+| № | Song | Rights research result | SongBook permission status | Next concrete action |
+|---:|---|---|---|---|
+| 1 | Открой мне глаза / Open the Eyes of My Heart | The official Integrity Music video credits Paul Baloche as writer and © 1997 Integrity Hosanna! Music. A chord-chart vendor also lists Integrity's Hosanna! Music as publisher. | **Нужно разрешение**; no app/database permission found. | Contact Integrity/Hosanna! Music and request written permission for full lyrics + chord chart storage, display to group members, and chord transposition. |
+| 2 | Святый вовеки / Holy Forever | Bethel Music's official video credits Jenn Johnson, Brian Johnson, Chris Tomlin, Jason Ingram and Phil Wickham; its copyright line lists several publishers/administrators, including Bethel Music Publishing, Capitol CMG Paragon, Be Essential Songs and others. The Russian translation has a separate rights layer. | **Нужно разрешение**; neither original nor Russian translation cleared for app use. | Identify the administrators for all shares and the Russian translator/rightsholder; request permissions for both original composition and translation. |
+| 3 | Имя Иисуса | Search did not establish a reliable writer/publisher record for the exact Living Water Worship / Irina Shvets version. | **Не проверено**. | Identify the exact recording, writers, publisher and translator before sending a rights request. |
+| 4 | Есть сила в имени Иисуса | Search did not establish reliable songwriter/publisher information for the exact kclcworship / Dmitry Tikhonov version. | **Не проверено**. | Obtain the official release credits or contact the ministry/label for writer and publisher details. |
+| 5 | Сила и слава / Ancient of Days | A copyright catalog identifies Gary Sadler and Jamie Harvill as writers and Integrity's Hosanna! Music as publisher, with Integrity listed as the main contact. | **Нужно разрешение**; publisher identified, but no SongBook permission found. | Send a direct request to Integrity's licensing/permissions contact. |
+| 6 | Свет миру | The public page identifies a Pavel Lavrenov version, but this search did not verify the legal writers or a publisher/rights contact. | **Не проверено**. | Locate an official author/publisher channel and confirm who controls lyrics, music and arrangement. |
+| 7 | Всё, что мне надо | V. Efremochkin is associated with the recording, but the search did not reliably identify the composition's writers or publisher. | **Не проверено**. | Check the official album/release credits and contact the artist or label for rights-holder details. |
+| 8 | Благословение / The Blessing | Public song-credit information lists Chris Brown, Cody Carnes, Kari Jobe and Steven Furtick. Publisher attribution includes Elevation Worship Publishing, Essential Music Publishing, Capitol CMG Paragon, Writer's Roof Publishing, Worship Together Music and Kari Jobe Carnes Music. The Russian translation has separate rights. | **Нужно разрешение**; multiple publishers and translation rights need clearance. | Identify the relevant administrators for the shares and the Russian translator/rightsholder; seek permission from all required parties. |
+| 9 | Духом пламенейте | The supplied video/title did not yield a reliable identification of the composition or its writers. | **Не проверено**. | Identify the exact song and official release first; no rights request can be properly addressed yet. |
+| 10 | О, эта благодать / This Is Amazing Grace | Bethel Music's publishing portal lists Joshua Farro, Jeremy Riddle and Phil Wickham and multiple administrators: Bethel Music Publishing, WB Music Corp. and Music Services Inc. The official Russian translation sheet credits RussiaWorship and displays a “Used by Permission” notice and CCLI number 6333821. That notice does not itself authorize storage in SongBook. | **Нужно разрешение** for the original and separately for the Russian translation; no app/database permission found. | Contact the relevant administrators and RussiaWorship to ask whether their permission covers a private team app, server storage and transposition. |
+
+### What the SongSelect research establishes
+
+CCLI's official SongSelect pages confirm that the service offers lyrics, chord sheets, lead sheets, downloadable ChordPro for some titles and automatic transposition. Access to copyrighted-song materials is tied to church licensing and subscription conditions; the official page also states a 200-unique-song annual limit for printing/downloading chords and sheet music on Advanced/Premium subscriptions. A CCLI fact sheet says subscriptions are church-specific and cannot be shared with musicians outside that church.
+
+These published product features do **not** establish that SongBook may copy or retain SongSelect files in its own database. No explicit permission for that independent-app use has been found. Therefore:
+- do not bulk-download or import SongSelect materials into SongBook on the strength of a church subscription alone;
+- ask CCLI in writing whether a separate team app with server-side storage, member access and transposition is permitted, and whether a separate license or API agreement is required;
+- until CCLI confirms this exact use case, treat SongSelect as a research/reading source, not an authorized import pipeline.
+
+### Sources checked for this update
+
+- Integrity Music official video for “Open The Eyes Of My Heart” (writer and copyright line): https://www.youtube.com/watch?v=ViBNqNukgzE
+- SongSelect official product and subscription description: https://ccli.com/global/en/songselect
+- CCLI SongSelect fact sheet (church-specific subscription note): https://global.ccli.com/wp-content/uploads/songselect-fact-sheet-1.pdf
+- Bethel Music official “Holy Forever” video and credits: https://www.youtube.com/watch?v=oOXvQz_gtfA
+- “Ancient of Days” writer/publisher catalog record: https://www.easysong.com/search/songs/song-copyright-holder-information.aspx?s=12676
+- “The Blessing” composer and publisher credits: https://www.worshipready.com/item/the-blessing.html
+- Bethel Music Publishing Portal entry for “This Is Amazing Grace”: https://license.bethelmusic.com/songs?q%5Bsearch%5D=This+Amazing+Grace
+- Official Russian translation sheet for “This Is Amazing Grace”: https://daz19uf2q56ul.cloudfront.net/20190403125637/This-Is-Amazing-Grace_Russian_Official-Translation_Russia-Worship.pdf
+- “This Is Amazing Grace” publisher administration details: https://essentialmusicpublishing.com/songs/this-is-amazing-grace-artist-recording-only/
+
+**Result after this review:** 0 of 10 songs have confirmed permission for storage and display of full lyrics and chords in SongBook. Songs 1, 2, 5, 8 and 10 have clearer publisher/administrator leads; songs 3, 4, 6, 7 and 9 still need reliable identification of rights holders. No lyrics or chord sheets were copied into the app.
