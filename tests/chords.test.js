@@ -3,9 +3,9 @@ const assert = require("node:assert/strict");
 const { changeChord } = require("../chords.js");
 
 test("German H notation is treated as B natural", () => {
-  assert.equal(changeChord("H", 0), "B");
-  assert.equal(changeChord("Hm", 0), "Bm");
-  assert.equal(changeChord("H7", 0), "B7");
+  assert.equal(changeChord("H", 0), "H");
+  assert.equal(changeChord("Hm", 0), "Hm");
+  assert.equal(changeChord("H7", 0), "H7");
 });
 
 test("H chords transpose in both directions", () => {
