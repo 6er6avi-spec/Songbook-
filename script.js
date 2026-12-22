@@ -167,7 +167,7 @@ function escapeHTML(value) {
 
 function formatLyrics(lyrics) {
   const chordPattern =
-    /\\[([A-GH](?:#|b)?(?:maj7|m7|m|7|sus2|sus4|add9|dim|aug)?(?:\\/[A-GH](?:#|b)?)?)\\]/g;
+    /\[([A-GH](?:#|b)?(?:maj7|m7|m|7|sus2|sus4|add9|dim|aug)?(?:\/[A-GH](?:#|b)?)?)\]/g;
 
   return lyrics.split("\n").map(line => {
     if (!line.trim()) {
