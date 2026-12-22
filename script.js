@@ -151,28 +151,8 @@ function renderList() {
   });
 }
 
-const notes = [
-  "C", "C#", "D", "D#", "E", "F",
-  "F#", "G", "G#", "A", "A#", "B"
-];
-
-const flatToSharp = {
-  Db: "C#", Eb: "D#", Gb: "F#",
-  Ab: "G#", Bb: "A#"
-};
-
 function changeChord(chord, amount) {
-  const match = chord.match(/^([A-G](?:#|b)?)(.*)$/);
-  if (!match) return chord;
-
-  let root = flatToSharp[match[1]] || match[1];
-  const suffix = match[2];
-  const index = notes.indexOf(root);
-
-  if (index < 0) return chord;
-
-  const newRoot = notes[(index + amount % 12 + 12) % 12];
-  return newRoot + suffix;
+  return SongBookChords.changeChord(chord, amount);
 }
 
 function escapeHTML(value) {
