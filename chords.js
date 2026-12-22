@@ -29,6 +29,8 @@
   }
 
   function changeChord(chord, amount) {
+    if (amount % 12 === 0) return chord;
+
     const match = String(chord).match(
       /^([A-GH](?:#|b)?)(maj7|m7|sus2|sus4|add9|dim|aug|m|7)?(?:\/([A-GH](?:#|b)?))?$/
     );
