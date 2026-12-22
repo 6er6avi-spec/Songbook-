@@ -28,7 +28,12 @@
     },
     "category": {
       "type": "string",
-      "enum": ["worship", "popular", "hymn", "other"]
+      "enum": [
+        "worship",
+        "popular",
+        "hymn",
+        "other"
+      ]
     },
     "key": {
       "type": "string",
@@ -36,15 +41,22 @@
       "description": "Tonal center. H is included for the B-natural notation used in some European chord charts."
     },
     "lyrics": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "description": "Required full song text with chord annotations. External-link-only entries are not allowed."
     },
     "sourceUrl": {
       "type": "string",
-      "format": "uri"
+      "format": "uri",
+      "description": "Attribution link to the original source, such as HolyChords. A link does not grant permission to reproduce protected content."
     },
     "language": {
       "type": "string",
-      "enum": ["ru", "en", "other"]
+      "enum": [
+        "ru",
+        "en",
+        "other"
+      ]
     },
     "compositionYear": {
       "type": "integer",
