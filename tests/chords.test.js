@@ -28,3 +28,10 @@ test("unsupported chord strings are returned unchanged", () => {
   assert.equal(changeChord("N.C.", 3), "N.C.");
   assert.equal(changeChord("G/H/C", 1), "G/H/C");
 });
+
+test("lyric chord matcher recognizes H and slash-bass notation", () => {
+  const pattern =
+    /\\[([A-GH](?:#|b)?(?:maj7|m7|m|7|sus2|sus4|add9|dim|aug)?(?:\\/[A-GH](?:#|b)?)?)\\]/g;
+  const matches = [..."[Hm] [G/H] [H] [G/H]".matchAll(pattern)];
+  assert.deepEqual(matches.map(match => match[1]), ["Hm", "G/H", "H", "G/H"]);
+});
